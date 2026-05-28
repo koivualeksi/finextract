@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "finextract"
+version = "0.1.0"
+description = "ESEF-grounded retrieval-augmented extraction of financial parameters from EU annual-report PDFs"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "pypdf>=5.0",
+  "sentence-transformers>=3.0",
+  "psycopg[binary]>=3.2",
+  "pgvector>=0.3",
+  "dspy>=2.5,<3.0",
+  "python-dotenv>=1.0",
+  "langdetect>=1.0.9",
+]
+
+[project.scripts]
+finextract = "finextract.pipeline.run:main"
+
+[project.optional-dependencies]
+dev = [
+  "pytest",
+  "ruff",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/finextract"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "experiments/analysis"]
+pythonpath = ["src"]
